@@ -4,8 +4,8 @@ An unofficial, student-made study platform for the «البناء المنهجي
 review questions, memorization tracker and lecture transcripts in one place, with progress saved by a private link.
 
 This repository is published **for transparency**: anyone can read exactly what the live site runs and what it
-stores, or host their own copy. It holds the site's code and the study text exactly as the platform shows it.
-It holds **no** Telegram exports, no group extractions, no student data, and no media files (book PDFs, photos, audio).
+stores, or host their own copy. It holds the site's code, the study text exactly as the platform shows it, and the books, audio and photos the
+site serves. It holds **no** Telegram exports, no group extractions and no student data.
 
 ## What the site stores
 - Your progress lives in your browser. If you create a private link, the server keeps your progress under the
@@ -38,15 +38,18 @@ Any machine or service that runs Node 18+ works (a VPS, Replit, Render, Fly.io�
 
 Put HTTPS in front of it (a reverse proxy such as Caddy or nginx, or your host's own TLS).
 
-**Media:** lessons point to the program's own YouTube videos and Google Drive files, so they work as-is. Book PDFs,
-photos and audio that the live site serves from its own disk are not in this repository; those links will be
-missing on a self-hosted copy.
+**Media:** lectures are the program's own YouTube videos and some files open on Google Drive; books, audio and
+photos the site serves itself are included here (about 850 MB), so a copy works as-is.
 
 ## Files
 `index.html`, `lms.js`, `lms.css` (the app) · `server.js` (dependency-free server) · `pglite.js` (tiny PostgreSQL
 client) · `qr.js` (QR codes drawn in the browser) · `sw.js` (offline support) · `curriculum.js`, `enrichment.js`,
 `guide.js`, `quizzes.js`, `hifz.js`, `about.js` (study content as shown on the site) · `transcripts/` (lecture
-captions).
+captions) · `files/`, `media/`, `photos/`, `video_files/` (books, audio, images).
+
+## License
+Code: MIT. Books, lectures, recordings and texts: free to use and share for **non-commercial** purposes only,
+with attribution to their authors. See [LICENSE](LICENSE).
 
 ## Disclaimer
 This is not an official product of the program. The lessons, books and lectures belong to their authors and the
