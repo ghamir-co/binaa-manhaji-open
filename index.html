@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>البناء المنهجي — منصة متابعة الدروس (غير رسمية)</title>
+  <meta name="theme-color" content="#fffdf8">
+  <script>
+  /* Per-device UI prefs (theme, reading font/size/line height, focus mode). Runs before first paint
+     so there is no theme flash. Separate from the synced progress key 'binaa-lms-v1'. */
+  (function () {
+    var KEY = 'binaa-lms-ui', d = document.documentElement;
+    var SIZES = ['1rem', '1.12rem', '1.25rem', '1.4rem'], LH = { normal: 1.7, relaxed: 1.9, loose: 2.15 };
+    var BAR = { paper: '#fffdf8', night: '#182020', sepia: '#f8f0dc', amber: '#201911', contrast: '#ffffff' };
+    var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+    function get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+    function apply(p) {
+      p = p || get();
+      var t = BAR[p.theme] ? p.theme : 'auto';
+      d.setAttribute('data-theme', t);
+      if (p.font === 'naskh' || p.font === 'amiri') d.setAttribute('data-font', p.font); else d.removeAttribute('data-font');
+      d.style.setProperty('--read-size', SIZES[p.size | 0] || SIZES[0]);
+      d.style.setProperty('--read-lh', LH[p.lh] || LH.relaxed);
+      if (p.focus) d.setAttribute('data-focus', '1'); else d.removeAttribute('data-focus');
+      var eff = t === 'auto' ? (mq && mq.matches ? 'night' : 'paper') : t;
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', BAR[eff]);
+      if (p.font === 'amiri' && !document.getElementById('font-amiri')) {
+        var l = document.createElement('link'); l.id = 'font-amiri'; l.rel = 'stylesheet';
+        l.href = 'fonts/amiri.css'; document.head.appendChild(l);
+      }
+    }
+    function set(patch) { var p = get(); for (var k in patch) p[k] = patch[k]; try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} apply(p); return p; }
+    if (mq && mq.addEventListener) mq.addEventListener('change', function () { apply(); });
+    window.BinaaUI = { get: get, set: set, apply: apply };
+    apply();
+  })();
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="fonts/fonts.css" rel="stylesheet">
+  <link rel="stylesheet" href="lms.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <div class="shell">
+    <aside class="side" id="side" aria-label="القائمة الرئيسية">
+      <div class="brand-row">
+        <a class="brand" href="#/">
+          <span><span class="logo brand-logo" role="img" aria-label="برنامج البناء المنهجي"></span><small>المستوى الأول · دفعة الأمداد</small></span>
+        </a>
+        <button class="icon-btn desk-theme" data-theme-menu aria-label="تغيير السمة" aria-haspopup="true" title="السمة">◐</button>
+      </div>
+      <form class="search" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="ابحث في المواد والدروس والملاحظات…" aria-label="بحث">
+      </form>
+      <nav id="nav"></nav>
+      <div class="sync" id="sync" title="حالة الحفظ"></div>
+      <p class="side-note">منصة طلابية غير رسمية · <a href="#/about">عن المنصة</a> · <a href="#/privacy">الخصوصية</a></p>
+    </aside>
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="القائمة" aria-controls="side" aria-expanded="false">☰</button>
+      <a href="#/" class="topbar-title" aria-label="البناء المنهجي — الرئيسية"><span class="logo topbar-logo" aria-hidden="true"></span></a>
+      <span class="topbar-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="بحث" aria-controls="topSearch" aria-expanded="false">🔍</button>
+        <button class="icon-btn" data-theme-menu aria-label="تغيير السمة" aria-haspopup="true">◐</button>
+        <button class="sync-btn" id="syncBtn" aria-label="حالة الحفظ"><span class="sync-dot" id="syncDot"></span></button>
+      </span>
+    </header>
+    <form class="topsearch" id="topSearch" role="search" hidden>
+      <input id="topSearchInput" type="search" placeholder="ابحث في المواد والدروس والملاحظات والإثراء…" aria-label="بحث">
+    </form>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div class="backdrop" id="backdrop" hidden></div>
+  <nav class="tabbar" id="tabbar" aria-label="التنقل السريع"></nav>
+  <button class="focus-exit" id="focusExit" title="إظهار القائمة (f)">☰ إظهار القائمة</button>
+  <div class="theme-pop" id="themePop" role="menu" aria-label="السمة" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="lightbox" id="lightbox" hidden><img alt=""><button class="icon-btn" aria-label="إغلاق">✕</button></div>
+  <script src="curriculum.js"></script>
+  <script src="about.js"></script>
+  <script src="qr.js"></script>
+  <script src="lms.js"></script>
+</body>
+</html>

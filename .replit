@@ -1,0 +1,11 @@
+# Replit: Run = test server; Deploy = public site with private links. Set CANONICAL_HOST to your own domain.
+modules = ["nodejs-20"]
+run = ["sh", "-c", "PORT=5000 LINKS=1 SHARE_BUILD=1 node server.js"]
+
+[deployment]
+run = ["sh", "-c", "PORT=5000 LINKS=1 SHARE_BUILD=1 node server.js"]
+deploymentTarget = "vm"
+
+[[ports]]
+localPort = 5000
+externalPort = 80

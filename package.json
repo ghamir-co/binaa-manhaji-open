@@ -1,0 +1,9 @@
+{
+  "name": "binaa-manhaji-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unofficial student study platform for the Binaa Manhaji program (dependency-free Node server + static app)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
