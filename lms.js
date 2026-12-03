@@ -2089,9 +2089,12 @@ ${SITE()}`;
       ${(O.supervisor || []).length ? `<h3>المشرف: ${esc(P.supervisor)}</h3><ul class="reading official">${O.supervisor.map(([t, u]) => `<li>${ext(u, t)}</li>`).join('')}</ul>` : ''}
       <p class="muted small">روابط تحقّقنا منها من القناة والموقع الرسميين. وللاشتراك في البرنامج وأخباره فالمرجع موقعه وقنواته، لا هذه المنصة.</p>`;
   }
+  const sourceCard = () => { const S = window.ABOUT.source; return S ? html`<div class="card section" id="sourceCode"><h2>الشفرة المفتوحة</h2><p class="reading">${esc(S.text)}</p>
+    <div class="row"><a class="btn small" href="${esc(S.url)}" target="_blank" rel="noopener">المستودع على GitHub ↗</a></div></div>` : ''; };
   views.privacy = () => html`<h1>الخصوصية والأمانة</h1>
     <p class="muted">كيف تُبنى هذه المنصة: ما نحفظه عنك وما لا نحفظه، وكيف نتعامل مع محتوى البرنامج والمجموعة.</p>
     ${(PROGRAM_ABOUT.practices || []).map(([t, items]) => `<div class="card section"><h2>${esc(t)}</h2><ul class="reading">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+    ${sourceCard()}
     <div class="card section"><p class="disclaimer small">${DISCLAIMER}</p><div class="row"><a class="btn small" href="#/about">عن البرنامج والمنصة</a><a class="btn small ghost" href="#/feedback">أبلغ عن مشكلة</a></div></div>`;
   views.about = () => { const P = C.program; return html`<div class="logo logo-hero" role="img" aria-label="برنامج البناء المنهجي"></div>
     <h1>عن البرنامج</h1>
@@ -2106,6 +2109,7 @@ ${SITE()}`;
       <ul class="reading small"><li>تُحدَّث من القناة الرسمية بعد كل منشور جديد، فإن وجدت اختلافًا فالمعتمد ما في القناة.</li>
         <li>تقدّمك وملاحظاتك ملك لك: تُحفظ على جهازك وبرابطك الخاص، ولا يطّلع عليها أحد.</li>
         <li>كيف نحفظ خصوصيتك وأمانة المحتوى: <a href="#/privacy">الخصوصية والأمانة</a>.</li>
+        ${window.ABOUT.source ? html`<li>الشفرة والمحتوى مفتوحان للتدقيق والاستضافة: <a href="${esc(window.ABOUT.source.url)}" target="_blank" rel="noopener">المستودع على GitHub ↗</a>.</li>` : ''}
         <li>خطأ أو اقتراح؟ <a href="#/feedback">راسل المطوّر</a>.</li></ul></div>
     <div class="row section"><a class="btn primary" href="#/help">🧭 طريقة استخدام المنصة</a><a class="btn" href="#/guide">📘 دليل الدراسة</a><button type="button" class="btn ghost" data-onboard>شاشة الترحيب</button></div>`; };
 
